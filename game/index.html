@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — The Keeper's Ledger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p class="tagline">The Keeper's Ledger — two pictures, seven lies</p>
+      </div>
+    </div>
+    <nav id="level-dots" aria-label="Levels"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-cell hud-level">
+      <span class="hud-label">Scene</span>
+      <strong id="hud-scene-name">Harbor at Dawn</strong>
+      <span id="hud-scene-sub">Level 1 of 6</span>
+    </div>
+    <div class="hud-cell hud-remaining">
+      <span class="hud-label">Still hiding</span>
+      <strong><span id="hud-left">7</span><small> of 7</small></strong>
+      <span id="hud-pips" aria-hidden="true"></span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Time</span>
+      <strong id="hud-time">2:30</strong>
+      <span id="hud-time-note">lantern oil</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Score</span>
+      <strong id="hud-score">0</strong>
+      <span id="hud-streak">streak ×1</span>
+    </div>
+    <div class="hud-cell hud-actions">
+      <button id="btn-hint" type="button">Hint <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">New shuffle <kbd>R</kbd></button>
+    </div>
+  </section>
+
+  <section id="stage-wrap">
+    <canvas id="stage" width="1180" height="620" aria-label="Two near-identical pictures side by side. Click a difference on either picture."></canvas>
+    <div id="overlay" hidden>
+      <div class="overlay-card">
+        <p class="overlay-kicker" id="overlay-kicker">Scene complete</p>
+        <h2 id="overlay-title">Every lie found</h2>
+        <p id="overlay-stars" aria-label="Stars earned">★★★</p>
+        <p id="overlay-body"></p>
+        <div class="overlay-buttons">
+          <button id="btn-next" type="button">Next scene</button>
+          <button id="btn-replay" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="ledger">
+    <p id="ledger-line">Click a difference on <em>either</em> picture. A wrong click spills 5 seconds of lantern oil.</p>
+    <p class="keys">Keyboard: <kbd>←↑↓→</kbd> move the keeper's lens · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>1</kbd>–<kbd>6</kbd> scene</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
